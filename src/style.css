@@ -1,0 +1,488 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme colors */
+  --ink-gray-8: 56 56 56;
+  --ink-gray-9: 23 23 23;
+  --ink-gray-6: 124 124 124;
+  --ink-gray-4: 199 199 199;
+  --surface-gray-1: 248 248 248;
+  --surface-gray-2: 243 243 243;
+  --surface-white: 255 255 255;
+  --outline-gray-1: 237 237 237;
+  --outline-gray-3: 226 226 226;
+  --ink-blue-2: 115 187 246;
+  --surface-blue-1: 230 244 255;
+}
+
+[data-theme="dark"],
+html.dark,
+.dark {
+  /* Beautiful Dark theme colors */
+  --ink-gray-8: 226 232 240 !important;  /* slate-200 - softer light text */
+  --ink-gray-9: 248 250 252 !important;  /* slate-50 - crisp white text */
+  --ink-gray-6: 148 163 184 !important;  /* slate-400 - muted text */
+  --ink-gray-4: 100 116 139 !important;  /* slate-500 - subtle text */
+  --surface-gray-1: 15 23 42 !important; /* slate-900 - rich dark background */
+  --surface-gray-2: 30 41 59 !important; /* slate-800 - elevated surface */
+  --surface-white: 51 65 85 !important;  /* slate-700 - card background */
+  --outline-gray-1: 71 85 105 !important; /* slate-600 - subtle borders */
+  --outline-gray-3: 100 116 139 !important; /* slate-500 - visible borders */
+  --ink-blue-2: 96 165 250 !important;   /* blue-400 - vibrant accent */
+  --surface-blue-1: 30 58 138 !important; /* blue-800 - dark blue surface */
+}
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-variation-settings: 'opsz' 24;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .text-ink-gray-8 { color: rgb(var(--ink-gray-8)); }
+  .text-ink-gray-9 { color: rgb(var(--ink-gray-9)); }
+  .text-ink-gray-6 { color: rgb(var(--ink-gray-6)); }
+  .text-ink-gray-4 { color: rgb(var(--ink-gray-4)); }
+  .text-ink-blue-2 { color: rgb(var(--ink-blue-2)); }
+  
+  .bg-surface-gray-1 { background-color: rgb(var(--surface-gray-1)); }
+  .bg-surface-gray-2 { background-color: rgb(var(--surface-gray-2)); }
+  .bg-surface-white { background-color: rgb(var(--surface-white)); }
+  .bg-surface-blue-1 { background-color: rgb(var(--surface-blue-1)); }
+  
+  .border-outline-gray-1 { border-color: rgb(var(--outline-gray-1)); }
+  .border-outline-gray-3 { border-color: rgb(var(--outline-gray-3)); }
+
+  /* Dark mode overrides */
+  [data-theme="dark"] .text-gray-700,
+  html.dark .text-gray-700,
+  .dark .text-gray-700 { 
+    color: rgb(var(--ink-gray-6)) !important; 
+  }
+  
+  [data-theme="dark"] .text-gray-900,
+  html.dark .text-gray-900,
+  .dark .text-gray-900 { 
+    color: rgb(var(--ink-gray-9)) !important; 
+  }
+  
+  [data-theme="dark"] .text-gray-600,
+  html.dark .text-gray-600,
+  .dark .text-gray-600 { 
+    color: rgb(var(--ink-gray-6)) !important; 
+  }
+  
+  [data-theme="dark"] .text-gray-500,
+  html.dark .text-gray-500,
+  .dark .text-gray-500 { 
+    color: rgb(var(--ink-gray-4)) !important; 
+  }
+  
+  [data-theme="dark"] .bg-white,
+  html.dark .bg-white,
+  .dark .bg-white { 
+    background-color: rgb(var(--surface-white)) !important; 
+  }
+  
+  [data-theme="dark"] .border-gray-200,
+  html.dark .border-gray-200,
+  .dark .border-gray-200 { 
+    border-color: rgb(var(--outline-gray-1)) !important; 
+  }
+  
+  [data-theme="dark"] .shadow-lg,
+  html.dark .shadow-lg,
+  .dark .shadow-lg { 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.2) !important; 
+  }
+  
+  [data-theme="dark"] .shadow-sm,
+  html.dark .shadow-sm,
+  .dark .shadow-sm { 
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2) !important; 
+  }
+  
+  /* Beautiful dark mode styles */
+  html.dark,
+  html[data-theme="dark"],
+  .dark {
+    background-color: #0f172a !important; /* slate-900 */
+  }
+  
+  html.dark body,
+  html[data-theme="dark"] body,
+  .dark body {
+    background-color: #0f172a !important; /* slate-900 */
+    color: #f8fafc !important; /* slate-50 */
+  }
+  
+  /* Sidebar dark mode */
+  html.dark aside,
+  html[data-theme="dark"] aside,
+  .dark aside {
+    background-color: #334155 !important; /* slate-700 */
+    border-color: #475569 !important; /* slate-600 */
+  }
+  
+  /* Header dark mode */
+  html.dark header,
+  html[data-theme="dark"] header,
+  .dark header {
+    background-color: #334155 !important; /* slate-700 */
+    border-color: #475569 !important; /* slate-600 */
+  }
+  
+  /* Cards dark mode */
+  html.dark .card,
+  html[data-theme="dark"] .card,
+  .dark .card,
+  html.dark .bg-white,
+  html[data-theme="dark"] .bg-white,
+  .dark .bg-white {
+    background-color: #334155 !important; /* slate-700 */
+    border-color: #475569 !important; /* slate-600 */
+  }
+  
+  /* All text elements */
+  html.dark *,
+  html[data-theme="dark"] *,
+  .dark * {
+    border-color: #4b5563;
+  }
+  
+  /* Primary text - should be white */
+  html.dark .text-gray-900,
+  html[data-theme="dark"] .text-gray-900,
+  .dark .text-gray-900,
+  html.dark .text-ink-gray-9,
+  html[data-theme="dark"] .text-ink-gray-9,
+  .dark .text-ink-gray-9 {
+    color: #ffffff !important;
+  }
+  
+  /* Secondary text - light gray */
+  html.dark .text-gray-700,
+  html[data-theme="dark"] .text-gray-700,
+  .dark .text-gray-700,
+  html.dark .text-ink-gray-8,
+  html[data-theme="dark"] .text-ink-gray-8,
+  .dark .text-ink-gray-8 {
+    color: #f1f5f9 !important;
+  }
+  
+  /* Muted text - medium gray */
+  html.dark .text-gray-600,
+  html[data-theme="dark"] .text-gray-600,
+  .dark .text-gray-600,
+  html.dark .text-ink-gray-6,
+  html[data-theme="dark"] .text-ink-gray-6,
+  .dark .text-ink-gray-6 {
+    color: #cbd5e1 !important;
+  }
+  
+  /* Subtle text - darker gray */
+  html.dark .text-ink-gray-4,
+  html[data-theme="dark"] .text-ink-gray-4,
+  .dark .text-ink-gray-4 {
+    color: #94a3b8 !important;
+  }
+  
+  /* Background overrides */
+  html.dark .bg-gray-50,
+  html[data-theme="dark"] .bg-gray-50,
+  .dark .bg-gray-50 { 
+    background-color: #1f2937 !important; 
+  }
+  
+  /* Statistics Cards Dark Mode */
+  html.dark .stat-card,
+  html[data-theme="dark"] .stat-card,
+  .dark .stat-card {
+    background-color: #374151 !important;
+    border-color: #4b5563 !important;
+  }
+  
+  /* Beautiful dark mode hover animations for stat cards */
+  html.dark .card.hover\:shadow-lg:hover,
+  html[data-theme="dark"] .card.hover\:shadow-lg:hover,
+  .dark .card.hover\:shadow-lg:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(148, 163, 184, 0.1) !important; /* Enhanced shadow with subtle border glow */
+    background-color: #475569 !important; /* slate-600 - lighter on hover */
+    transition: all 0.2s ease !important;
+  }
+  
+  /* Ensure all cards have transition */
+  html.dark .card,
+  html[data-theme="dark"] .card,
+  .dark .card {
+    transition: all 0.2s ease !important;
+  }
+  
+  /* Beautiful icon backgrounds in stats cards */
+  html.dark .bg-blue-50,
+  html[data-theme="dark"] .bg-blue-50,
+  .dark .bg-blue-50 {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important; /* blue gradient */
+  }
+  
+  html.dark .bg-green-50,
+  html[data-theme="dark"] .bg-green-50,
+  .dark .bg-green-50 {
+    background: linear-gradient(135deg, #10b981, #059669) !important; /* emerald gradient */
+  }
+  
+  html.dark .bg-purple-50,
+  html[data-theme="dark"] .bg-purple-50,
+  .dark .bg-purple-50 {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed) !important; /* violet gradient */
+  }
+  
+  html.dark .bg-orange-50,
+  html[data-theme="dark"] .bg-orange-50,
+  .dark .bg-orange-50 {
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important; /* amber gradient */
+  }
+  
+  html.dark .bg-red-50,
+  html[data-theme="dark"] .bg-red-50,
+  .dark .bg-red-50 {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important; /* red gradient */
+  }
+  
+  /* Icon colors - make them lighter in dark mode */
+  html.dark .text-blue-600,
+  html[data-theme="dark"] .text-blue-600,
+  .dark .text-blue-600 {
+    color: #93c5fd !important;
+  }
+  
+  html.dark .text-green-600,
+  html[data-theme="dark"] .text-green-600,
+  .dark .text-green-600 {
+    color: #86efac !important;
+  }
+  
+  html.dark .text-purple-600,
+  html[data-theme="dark"] .text-purple-600,
+  .dark .text-purple-600 {
+    color: #c4b5fd !important;
+  }
+  
+  html.dark .text-orange-600,
+  html[data-theme="dark"] .text-orange-600,
+  .dark .text-orange-600 {
+    color: #fed7aa !important;
+  }
+  
+  /* Activity dots colors */
+  html.dark .bg-green-500,
+  html[data-theme="dark"] .bg-green-500,
+  .dark .bg-green-500 {
+    background-color: #10b981 !important;
+  }
+  
+  html.dark .bg-blue-500,
+  html[data-theme="dark"] .bg-blue-500,
+  .dark .bg-blue-500 {
+    background-color: #3b82f6 !important;
+  }
+  
+  html.dark .bg-purple-500,
+  html[data-theme="dark"] .bg-purple-500,
+  .dark .bg-purple-500 {
+    background-color: #8b5cf6 !important;
+  }
+  
+  html.dark .bg-orange-500,
+  html[data-theme="dark"] .bg-orange-500,
+  .dark .bg-orange-500 {
+    background-color: #f59e0b !important;
+  }
+  
+  /* Button styles dark mode */
+  html.dark .btn-gray,
+  html[data-theme="dark"] .btn-gray,
+  .dark .btn-gray {
+    background-color: #4b5563 !important;
+    color: #f9fafb !important;
+    border-color: #6b7280 !important;
+  }
+  
+  html.dark .btn-gray:hover,
+  html[data-theme="dark"] .btn-gray:hover,
+  .dark .btn-gray:hover {
+    background-color: #6b7280 !important;
+  }
+  
+  /* Event border colors */
+  html.dark .border-green-500,
+  html[data-theme="dark"] .border-green-500,
+  .dark .border-green-500 {
+    border-color: #10b981 !important;
+  }
+  
+  html.dark .border-blue-500,
+  html[data-theme="dark"] .border-blue-500,
+  .dark .border-blue-500 {
+    border-color: #3b82f6 !important;
+  }
+  
+  html.dark .border-purple-500,
+  html[data-theme="dark"] .border-purple-500,
+  .dark .border-purple-500 {
+    border-color: #8b5cf6 !important;
+  }
+  
+  /* Event text colors */
+  html.dark .text-green-600,
+  html[data-theme="dark"] .text-green-600,
+  .dark .text-green-600 {
+    color: #34d399 !important;
+  }
+  
+  html.dark .text-blue-600,
+  html[data-theme="dark"] .text-blue-600,
+  .dark .text-blue-600 {
+    color: #60a5fa !important;
+  }
+  
+  html.dark .text-purple-600,
+  html[data-theme="dark"] .text-purple-600,
+  .dark .text-purple-600 {
+    color: #a78bfa !important;
+  }
+  
+  /* Dashboard main container */
+  html.dark main,
+  html[data-theme="dark"] main,
+  .dark main {
+    background-color: rgb(var(--surface-gray-1)) !important;
+  }
+  
+  /* Force bg-surface-gray-1 class to work in dark mode */
+  html.dark .bg-surface-gray-1,
+  html[data-theme="dark"] .bg-surface-gray-1,
+  .dark .bg-surface-gray-1 {
+    background-color: rgb(var(--surface-gray-1)) !important;
+  }
+  
+  /* Beautiful dark mode hover animations for all cards */
+  html.dark .card:hover,
+  html[data-theme="dark"] .card:hover,
+  .dark .card:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(148, 163, 184, 0.08) !important;
+    background-color: #475569 !important; /* slate-600 - lighter on hover */
+  }
+  
+  /* Dark mode hover for BaseCard component */
+  html.dark .card.hover\:shadow-lg:hover,
+  html[data-theme="dark"] .card.hover\:shadow-lg:hover,
+  .dark .card.hover\:shadow-lg:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  /* Frappe UI Button Styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-3 py-1.5 text-sm font-medium rounded-lg border transition-all duration-150;
+    @apply focus:ring-2 focus:ring-offset-1 focus:outline-none;
+    @apply disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #4fe935 0%, #3caefa 100%);
+    @apply text-white border-transparent hover:shadow-md focus:ring-blue-200;
+  }
+  
+  .btn-gray {
+    @apply bg-surface-gray-2 text-ink-gray-8 border-outline-gray-3 hover:bg-surface-gray-1 focus:ring-gray-200;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-ink-gray-6 border-transparent hover:bg-surface-gray-1 focus:ring-gray-200;
+  }
+  
+  /* Theme toggle button styling */
+  .theme-toggle-btn {
+    @apply p-2 rounded-lg transition-all duration-200;
+    background: linear-gradient(135deg, rgba(148, 163, 184, 0.1), rgba(148, 163, 184, 0.05));
+    color: rgb(var(--ink-gray-6));
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    backdrop-filter: blur(8px);
+  }
+  
+  .theme-toggle-btn:hover {
+    background: linear-gradient(135deg, rgba(148, 163, 184, 0.2), rgba(148, 163, 184, 0.1));
+    color: rgb(var(--ink-gray-8));
+    transform: translateY(-1px);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 4px 12px rgba(148, 163, 184, 0.2);
+  }
+  
+  /* Dark mode theme toggle button */
+  html.dark .theme-toggle-btn,
+  html[data-theme="dark"] .theme-toggle-btn,
+  .dark .theme-toggle-btn {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04)) !important;
+    color: rgb(var(--ink-gray-6)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(12px) !important;
+  }
+  
+  html.dark .theme-toggle-btn:hover,
+  html[data-theme="dark"] .theme-toggle-btn:hover,
+  .dark .theme-toggle-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08)) !important;
+    color: rgb(var(--ink-gray-8)) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-surface-white border border-outline-gray-1 rounded-xl shadow-sm;
+    transition: all 0.2s ease;
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-outline-gray-1;
+  }
+
+  .card-body {
+    @apply px-6 py-4;
+  }
+
+  /* Navigation - Sidebar Items */
+  .nav-item {
+    @apply flex items-center px-4 py-3 rounded-lg mb-2 transition-all duration-150;
+    color: rgb(var(--ink-gray-6));
+  }
+
+  .nav-item:hover {
+    background: rgba(79, 233, 53, 0.1);
+    border-left: 4px solid #4fe935;
+    color: rgb(var(--ink-gray-8));
+  }
+
+  .nav-item.active {
+    background: rgba(79, 233, 53, 0.1);
+    border-left: 4px solid #4fe935;
+    color: rgb(var(--ink-blue-2));
+  }
+
+  /* Form Styles */
+  .form-input {
+    @apply w-full px-3 py-2 text-sm border border-outline-gray-3 rounded-lg bg-surface-white;
+    @apply text-ink-gray-8 placeholder-ink-gray-4;
+    @apply focus:border-ink-blue-2 focus:ring-2 focus:ring-blue-100 focus:outline-none;
+    @apply transition-all duration-150;
+  }
+}
